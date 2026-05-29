@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Sunshine ☀️</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fff7d6, #ffe0a3, #ffd6e7);
+      background-size: 400% 400%;
+      animation: gradientShift 6s ease infinite;
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .rays {
+      position: fixed;
+      top: -150px; left: 50%;
+      transform: translateX(-50%);
+      width: 800px; height: 800px;
+      background: radial-gradient(circle, rgba(255,220,50,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: pulse 4s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: translateX(-50%) scale(1);   opacity: 0.5; }
+      50%      { transform: translateX(-50%) scale(1.2); opacity: 1;   }
+    }
+
+    .hearts-container {
+      position: fixed; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    .heart {
+      position: absolute; bottom: -50px;
+      animation: floatUp linear infinite; opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg);       opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0;   }
+    }
+
+    /* ── LAYOUT ── */
+    .wrapper {
+      position: relative; z-index: 1;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 0;
+      max-width: 1100px;
+      width: 96%;
+      min-height: 560px;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 2px solid rgba(255,200,80,0.45);
+      border-radius: 34px;
+      box-shadow: 0 24px 70px rgba(255,180,50,0.22);
+      overflow: hidden;
+      animation: cardIn 1s ease forwards;
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(36px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0)    scale(1);    }
+    }
+
+    /* ── LEFT PANEL: PHOTO ── */
+    .photo-panel {
+      position: relative;
+      background: linear-gradient(160deg, rgba(255,230,80,0.35), rgba(255,170,50,0.25));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 28px;
+      border-right: 1.5px solid rgba(255,200,80,0.35);
+    }
+
+    .sun-icon {
+      font-size: 2.4rem;
+      margin-bottom: 18px;
+      animation: spin 8s linear infinite;
+      display: block;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .photo-wrapper {
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 5px solid #ffcc00;
+      box-shadow: 0 0 0 8px rgba(255,204,0,0.18), 0 0 40px rgba(255,200,0,0.35);
+      overflow: hidden;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      margin-bottom: 22px;
+    }
+
+    .photo-wrapper:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 0 10px rgba(255,204,0,0.28), 0 0 60px rgba(255,200,0,0.55);
+    }
+
+    .photo-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+    .photo-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #ffe066, #ffaa00);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+
+    .name-block { text-align: center; }
+
+    .name-block h1 {
+      font-size: 2rem;
+      color: #cc7700;
+      letter-spacing: 2px;
+      text-shadow: 1px 2px 6px rgba(255,180,0,0.3);
+      margin-bottom: 6px;
+    }
+
+    .tagline { font-size: 0.92rem; color: #e08800; font-style: italic; }
+
+    /* ── RIGHT PANEL: CONTENT ── */
+    .content-panel {
+      padding: 42px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+
+    .divider {
+      width: 52px; height: 3px;
+      background: linear-gradient(90deg, #ffcc00, #ff9900);
+      border-radius: 10px;
+      margin-bottom: 22px;
+    }
+
+    .message {
+      font-size: 1.05rem;
+      color: #5a4000;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+
+    .quote {
+      background: rgba(255,210,60,0.18);
+      border-left: 4px solid #ffcc00;
+      border-radius: 0 12px 12px 0;
+      padding: 14px 20px;
+      font-size: 0.9rem;
+      color: #7a5500;
+      font-style: italic;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+
+    /* ── MUSIC PLAYER ── */
+    .music-player {
+      background: rgba(255,247,190,0.55);
+      border: 1.5px solid rgba(255,200,80,0.4);
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+
+    .music-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #b07800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .music-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .play-btn {
+      background: linear-gradient(135deg, #ffcc00, #ff9900);
+      color: white;
+      border: none;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 14px rgba(255,160,0,0.4);
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .play-btn:hover { transform: scale(1.12); box-shadow: 0 6px 20px rgba(255,160,0,0.55); }
+    .play-btn:active { transform: scale(0.95); }
+
+    .track-info { flex: 1; min-width: 0; }
+
+    .track-name {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #7a4e00;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 4px;
+    }
+
+    .equalizer {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .equalizer span {
+      width: 3px;
+      background: #ffaa00;
+      border-radius: 2px;
+      animation: eq 0.8s ease-in-out infinite alternate;
+    }
+
+    .equalizer span:nth-child(1) { height: 5px;  animation-delay: 0s; }
+    .equalizer span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+    .equalizer span:nth-child(3) { height: 7px;  animation-delay: 0.3s; }
+    .equalizer span:nth-child(4) { height: 14px; animation-delay: 0.1s; }
+    .equalizer span:nth-child(5) { height: 9px;  animation-delay: 0.22s; }
+
+    @keyframes eq {
+      from { transform: scaleY(0.3); }
+      to   { transform: scaleY(1); }
+    }
+
+    .equalizer.paused span { animation-play-state: paused; transform: scaleY(0.3); }
+
+    .vol-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .vol-wrap span { font-size: 0.9rem; }
+    .vol-wrap input[type="range"] { width: 72px; accent-color: #ffaa00; cursor: pointer; }
+
+    /* ── SHINE BUTTON ── */
+    .shine-btn {
+      background: linear-gradient(135deg, #ffcc00, #ff9900);
+      color: white;
+      border: none;
+      padding: 13px 34px;
+      border-radius: 50px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: bold;
+      letter-spacing: 1px;
+      box-shadow: 0 6px 22px rgba(255,160,0,0.4);
+      transition: all 0.3s ease;
+      align-self: flex-start;
+    }
+
+    .shine-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 30px rgba(255,160,0,0.6); }
+    .shine-btn:active { transform: scale(0.97); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 36px; left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #fff7d6;
+      border: 2px solid #ffcc00;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-size: 0.92rem;
+      color: #7a5000;
+      box-shadow: 0 8px 25px rgba(255,180,0,0.3);
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.5s ease;
+      opacity: 0;
+      z-index: 999;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    .footer {
+      position: fixed; bottom: 10px;
+      font-size: 0.75rem;
+      color: rgba(160,100,0,0.45);
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="rays"></div>
+<div class="hearts-container" id="heartsContainer"></div>
+
+<div class="wrapper">
+
+  <!-- LEFT: PHOTO -->
+  <div class="photo-panel">
+    <span class="sun-icon">☀️</span>
+
+    <div class="photo-wrapper">
+      <!-- 🔁 CHANGE THIS: replace with your photo path or URL -->
+      <img src="photo.jpg" alt="Sunshine"
+        onerror="this.parentElement.innerHTML='<div class=\'photo-placeholder\'>🌸</div>'" />
+    </div>
+
+    <div class="name-block">
+      <h1>MY SUNSHINE✨</h1>
+      <p class="tagline">My Support System🌼</p>
+    </div>
+  </div>
+
+  <!-- RIGHT: CONTENT -->
+  <div class="content-panel">
+    <div class="top-content">
+      <div class="divider"></div>
+
+      <p class="message">
+        DEAR AGNI, 
+        You bring warmth into every room you walk into.<br>
+        Just like the sun — you make everything brighter. 🌻<br><br>
+        The world is a better place simply because you're in it.
+        Thank you for being exactly who you are. 💛
+      </p>
+
+      <div class="quote">
+        "Keep your face always toward the sunshine,<br>
+        and shadows will fall behind you." 🌞
+
+       <br> And I hope this Small Gift makes you smile and feel how much you mean to me!<br>
+      </div>
+
+      <!-- ── MUSIC PLAYER ── -->
+      <!-- 🔁 CHANGE THIS: set your song title and file path/URL below -->
+      <div class="music-player">
+        <div class="music-label">🎵TAP TO PLAY</div>
+        <div class="music-controls">
+          <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+          <div class="track-info">
+            <div class="track-name" id="trackName">THIS IS FOR YOU </div>
+            <div class="equalizer paused" id="eq">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="vol-wrap">
+            <span>🔈</span>
+            <input type="range" min="0" max="100" value="80" step="1"
+              id="volSlider" oninput="setVolume(this.value)" />
+            <span>🔊</span>
+          </div>
+        </div>
+      </div>
+      <!-- ── END MUSIC PLAYER ── -->
+    </div>
+
+    <button class="shine-btn" onclick="sendSunshine()">TAP YOUR GLOW💛</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">☀️ Sunshine sent with love!</div>
+<p class="footer">Made with 💛 just for you</p>
+
+<!--
+  🔁 CHANGE YOUR SONG HERE:
+  Replace the src value below with your MP3 file path or URL.
+  Example local file : src="songs/my-song.mp3"
+  Example online URL : src="https://example.com/song.mp3"
+-->
+<audio id="bgAudio" loop src="song.mp3"></audio>
+
+<script>
+  // --- Floating hearts ---
+  const emojis = ['💛','🌸','✨','🌼','💫','🌟','❤️'];
+  const hContainer = document.getElementById('heartsContainer');
+
+  function createHeart() {
+    const el = document.createElement('div');
+    el.classList.add('heart');
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (Math.random() * 1.4 + 0.8) + 'rem';
+    const dur = Math.random() * 6 + 5;
+    el.style.animationDuration = dur + 's';
+    el.style.animationDelay = Math.random() * 3 + 's';
+    hContainer.appendChild(el);
+    setTimeout(() => el.remove(), (dur + 3) * 1000);
+  }
+  setInterval(createHeart, 700);
+
+  // --- Toast ---
+  const toastMessages = [
+    '☀️ Always better together!',
+    '💛 You just made Me smile!',
+    '🌟 The world is brighter because of You!',
+    '🌸 Sending warm hugs!',
+    '✨ You deserves all the happiness!',
+  ];
+  let msgIndex = 0;
+  function sendSunshine() {
+    const toast = document.getElementById('toast');
+    toast.textContent = toastMessages[msgIndex % toastMessages.length];
+    msgIndex++;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // --- Music player ---
+  const audio     = document.getElementById('bgAudio');
+  const playBtn   = document.getElementById('playBtn');
+  const eqEl      = document.getElementById('eq');
+  let isPlaying   = false;
+
+  function togglePlay() {
+    if (isPlaying) {
+      audio.pause();
+      isPlaying = false;
+      playBtn.textContent = '▶';
+      eqEl.classList.add('paused');
+    } else {
+      audio.play()
+        .then(() => {
+          isPlaying = true;
+          playBtn.textContent = '⏸';
+          eqEl.classList.remove('paused');
+        })
+        .catch(() => {
+          playBtn.textContent = '▶';
+          alert('Could not play audio. Please check the file path in the <audio> tag.');
+        });
+    }
+  }
+
+  function setVolume(val) {
+    audio.volume = val / 100;
+  }
+
+  audio.addEventListener('error', () => {
+    document.getElementById('trackName').textContent = '⚠️ Song not found — check file path';
+  });
+</script>
+
+</body>
+</html>
